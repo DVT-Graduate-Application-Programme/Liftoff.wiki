@@ -38,7 +38,7 @@ If you're starting a new team section, follow the same pattern as Backend: one p
 
 | Topic | What's there |
 |---|---|
-| [[Wireframes]] | Google stitch wireframes |
+| [[Wireframes]] | Google Stitch wireframes |
 
 ---
 
