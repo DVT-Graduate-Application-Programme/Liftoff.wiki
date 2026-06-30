@@ -11,6 +11,7 @@
 
 **Frontend**
 - [[Wireframes]]
+- [[Theming]]
 
 **R&D**
 - _Coming soon_
