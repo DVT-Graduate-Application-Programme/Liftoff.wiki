@@ -1,4 +1,4 @@
-# Wireframes in Google Stitch
+# Google Stitch Wireframes
 ## UNVERSIONED
 
 https://stitch.withgoogle.com/projects/7373323524821169800
