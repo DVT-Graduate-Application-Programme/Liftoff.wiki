@@ -1,13 +1,16 @@
-### Backend Wiki
+### Project Wiki
 
-**Overview**
 - [[Home]]
-- [[Architecture]]
 
-**System Layers**
+**Backend**
+- [[Architecture]]
 - [[AI Layer]]
 - [[Azure and Infrastructure]]
-
-**Reference**
 - [[Database Schema]]
 - [[API Contract]]
+
+**Frontend**
+- _Coming soon_
+
+**R&D**
+- _Coming soon_
