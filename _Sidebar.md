@@ -11,7 +11,7 @@
 
 **Frontend**
 - [[Wireframes]]
-- [[Theming]]
+- [[Deployment]]
 - [[Microsoft Entra authentication]]
 
 **R&D**
