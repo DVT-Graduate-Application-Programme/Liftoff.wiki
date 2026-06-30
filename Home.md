@@ -40,7 +40,7 @@ If you're starting a new team section, follow the same pattern as Backend: one p
 |---|---|
 | [[Wireframes]] | Google Stitch wireframes |
 | [[Deployment]] | Deployment strategy and release process |
-| [[Testing]] | Testing approach, automated testing, and quality assurance practices |
+| [[Testing]] | Testing approach, automated testing and quality assurance practices |
 
 ---
 
