@@ -15,7 +15,7 @@ An automation and AI-filtering layer inserted between the existing application e
 | Team | Status | Wiki Section |
 |---|---|---|
 | Backend | Active | [[Architecture]] · [[AI Layer]] · [[Azure and Infrastructure]] · [[Database Schema]] · [[API Contract]] |
-| Frontend | Active | [[Wireframes]] · [[Deployment]]|
+| Frontend | Active | [[Wireframes]] · [[Deployment]] · [[Testing]] |
 | R&D | Not yet started | _Section will be added once R&D work begins_ |
 
 If you're starting a new team section, follow the same pattern as Backend: one page per major topic, linked from this table, with your own `_Sidebar` entries grouped under your team's heading.
