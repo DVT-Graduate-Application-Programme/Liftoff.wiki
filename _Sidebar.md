@@ -10,7 +10,7 @@
 - [[API Contract]]
 
 **Frontend**
-- _Coming soon_
+- [[Wireframes]]
 
 **R&D**
 - _Coming soon_
