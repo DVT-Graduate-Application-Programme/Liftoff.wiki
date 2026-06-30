@@ -34,6 +34,14 @@ If you're starting a new team section, follow the same pattern as Backend: one p
 
 ---
 
+## Frontend — Quick Links
+
+| Topic | What's there |
+|---|---|
+| [[Wireframes]] | Link to wireframes |
+
+---
+
 ## Conventions for This Wiki
 
 Every page should state who owns it and when it was last reviewed — staleness is the main risk on a wiki, not lack of content.
