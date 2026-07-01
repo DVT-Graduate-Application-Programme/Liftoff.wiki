@@ -233,7 +233,7 @@ Returns the detailed Hiring Agent evaluation breakdown for an application, inclu
   },
   "deductions": {
     "total": 0,
-    "reasons": []
+    "reasons": [] //flags
   },
   "key_strengths": [
     "Deep understanding of software architecture principles (SOLID, Clean Architecture)",
