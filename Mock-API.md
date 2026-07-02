@@ -66,3 +66,6 @@ Import `GraduationApplicationAuto.postman_collection.json`. Collection variable 
 3. Once imported, confirm the collection variable `baseUrl` is set to `http://localhost:3000/api` (Collection → Variables tab) — and make sure no active Environment overrides it.
 4. Run `npm run dev` in `Liftoff/frontend` so the mock server is up, then send any request in the collection to confirm it's working.
 
+## Postman Collection to download
+[GraduationApplicationAuto - Mock API.postman_collection.json](https://github.com/user-attachments/files/29584724/GraduationApplicationAuto.-.Mock.API.postman_collection.json)
+
