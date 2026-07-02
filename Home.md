@@ -40,6 +40,8 @@ If you're starting a new team section, follow the same pattern as Backend: one p
 |---|---|
 | [[Wireframes]] | Google Stitch wireframes |
 | [[Deployment]] | Deployment strategy and release process |
+| [[Microsoft Entra Authentication]] | Configuration steps for the microsoft entra authentication |
+| [[Mock API]] | Mock Data for the Graduate Recruitment Automation Tool |
 | [[Testing]] | Testing approach, automated testing and quality assurance practices |
 
 ---
