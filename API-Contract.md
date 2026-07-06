@@ -297,110 +297,125 @@ Returns document metadata for populating the Document Viewer, alongside the blob
 * 404 Not Found
 ---
  
-## 2.6 Ownership (Claim & Shortlist)
- 
+## 2.6 Ownership (Claim, Shortlist & Rate)
+
 ### GET `/api/applications/{applicationId}/ownership`
- 
+
 **Purpose**
- 
-Returns who currently claims and/or has shortlisted the application — the two distinct recruiter-relationship concepts, both sourced from `RecruiterActions` joined onto `ApplicationRecords`.
- 
+
+Returns who currently claims, has shortlisted, and/or has rated the application — the three distinct recruiter-relationship concepts, all sourced from `RecruiterActions` joined onto `ApplicationRecords`.
+
 ### Data Returned
- 
-| Field                    | Type   | What it is                                              |
-| ------------------------ | ------ | -------------------------------------------------------- |
-| ClaimedByRecruiterId     | string | The recruiter who claimed the application, if any.      |
-| ClaimedAt                | string | The time the application was claimed, if claimed.       |
-| ShortlistedByRecruiterId | string | The recruiter who shortlisted the application, if any.  |
-| ShortlistedAt            | string | The time the application was shortlisted, if applicable. |
- 
+
+| Field | Type | What it is |
+|---|---|---|
+| ClaimedByRecruiterId | string | The recruiter who claimed the application, if any. |
+| ClaimedAt | string | The time the application was claimed, if claimed. |
+| ShortlistedByRecruiterId | string | The recruiter who shortlisted the application, if any. |
+| ShortlistedAt | string | The time the application was shortlisted, if applicable. |
+| RecruiterRating | integer (1–5) or null | The star rating a recruiter gave this application, if any. |
+| RecruiterRatingNote | string or null | Optional free-text note attached to the rating, if provided. |
+| RatedByRecruiterId | string or null | The recruiter who submitted the rating, if any. |
+| RatedAt | string or null | The time the rating was submitted, if any. |
+
 ### Example JSON
- 
+
 ```json
 {
   "claimedByRecruiterId": "recruiter1@company.com",
   "claimedAt": "2025-01-15T11:00:00Z",
   "shortlistedByRecruiterId": null,
-  "shortlistedAt": null
+  "shortlistedAt": null,
+  "recruiterRating": 4,
+  "recruiterRatingNote": "Solid candidate, worth a second look.",
+  "ratedByRecruiterId": "recruiter1@company.com",
+  "ratedAt": "2025-01-15T11:20:00Z"
 }
 ```
- 
+
 ### Possible Status Codes
- 
-* 200 OK
-* 404 Not Found
+
+- 200 OK
+- 404 Not Found
+
 ---
  
 ### POST `/api/applications/{applicationId}/ownership/claim`
- 
+
 **Purpose**
- 
+
 Allows a recruiter to claim ownership of an application — i.e. "I'm reviewing this." Distinct from shortlisting. Logged as `RecruiterActions.ActionType = CLAIM`.
- 
+
 ### Data Received
- 
-| Field             | Type   | Required | What it is                                                 |
-| ----------------- | ------ | -------- | ----------------------------------------------------------- |
-| RecruiterIdentity | string | Yes      | The recruiter's identity, resolved via Microsoft Entra ID. |
- 
+
+| Field | Type | Required | What it is |
+|---|---|---|---|
+| RecruiterIdentity | string | Yes | The recruiter's identity, resolved via Microsoft Entra ID. |
+
 ### Example JSON
- 
+
 ```json
 {
   "recruiterIdentity": "recruiter1@company.com"
 }
 ```
- 
+
 ### Response Data
- 
-| Field                | Type   | What it is                                 |
-| -------------------- | ------ | ------------------------------------------- |
-| ClaimedByRecruiterId | string | The recruiter who claimed the application.  |
-| ClaimedAt            | string | The time the application was claimed.       |
- 
+
+| Field | Type | What it is |
+|---|---|---|
+| ClaimedByRecruiterId | string | The recruiter who claimed the application. |
+| ClaimedAt | string | The time the application was claimed. |
+
 ### Example JSON
- 
+
 ```json
 {
   "claimedByRecruiterId": "recruiter1@company.com",
   "claimedAt": "2025-01-15T11:00:00Z"
 }
 ```
- 
+
+### Possible Status Codes
+
+- 200 OK
+- 400 Bad Request
+- 404 Not Found
+
 ---
- 
+
 ### POST `/api/applications/{applicationId}/ownership/shortlist`
- 
+
 **Purpose**
- 
+
 Allows a recruiter to shortlist an application — i.e. "approved to progress." Distinct from claiming: a recruiter can claim a card to review it without shortlisting it. Logged as `RecruiterActions.ActionType = SHORTLIST`, and sets `CurrentStatus` to `SHORTLISTED`.
- 
+
 ### Data Received
- 
-| Field             | Type   | Required | What it is                                          |
-| ----------------- | ------ | -------- | ----------------------------------------------------- |
-| RecruiterIdentity | string | Yes      | The recruiter shortlisting the application.           |
-| Reason            | string | No       | Optional note on why the candidate was shortlisted.   |
- 
+
+| Field | Type | Required | What it is |
+|---|---|---|---|
+| RecruiterIdentity | string | Yes | The recruiter shortlisting the application. |
+| Reason | string | No | Optional note on why the candidate was shortlisted. |
+
 ### Example JSON
- 
+
 ```json
 {
   "recruiterIdentity": "recruiter1@company.com",
   "reason": "Strong programming marks, active GitHub, good culture fit."
 }
 ```
- 
+
 ### Response Data
- 
-| Field                    | Type   | What it is                                      |
-| ------------------------ | ------ | ------------------------------------------------- |
-| ShortlistedByRecruiterId | string | The recruiter who shortlisted the application.    |
-| ShortlistedAt            | string | The time the application was shortlisted.         |
-| UpdatedStatus            | string | Will be `SHORTLISTED`.                            |
- 
+
+| Field | Type | What it is |
+|---|---|---|
+| ShortlistedByRecruiterId | string | The recruiter who shortlisted the application. |
+| ShortlistedAt | string | The time the application was shortlisted. |
+| UpdatedStatus | string | Will be `SHORTLISTED`. |
+
 ### Example JSON
- 
+
 ```json
 {
   "shortlistedByRecruiterId": "recruiter1@company.com",
@@ -408,29 +423,90 @@ Allows a recruiter to shortlist an application — i.e. "approved to progress." 
   "updatedStatus": "SHORTLISTED"
 }
 ```
- 
+
 > **Open question for product:** confirm claim and shortlist should remain two separate actions, as modelled here, rather than "claim" doubling as the shortlist mechanism.
- 
+
+### Possible Status Codes
+
+- 200 OK
+- 400 Bad Request
+- 404 Not Found
+
 ---
- 
-## 2.7 Status Override
- 
-### POST `/api/applications/{applicationId}/status`
- 
+
+### POST `/api/applications/{applicationId}/ownership/rate`
+
 **Purpose**
- 
-Updates the application's status for any transition not covered by Claim or Shortlist (e.g. moving to `MANUAL_REVIEW` or `INVALID`). Logged as `RecruiterActions.ActionType = STATUS_OVERRIDE`, capturing the previous and new status. (Status itself lives on `ApplicationRecords` and is reflected in the Application Summary at `GET /api/applications/{applicationId}`.)
- 
+
+Allows a recruiter to submit or update a 1–5 star rating on an application. Submitting a second rating overwrites the previous one — the `RecruiterActions` row for `RATING` on this application is upserted, not appended. Logged as `RecruiterActions.ActionType = RATING`.
+
 ### Data Received
- 
-| Field             | Type   | Required | What it is                                                 |
-| ----------------- | ------ | -------- | ----------------------------------------------------------- |
-| NewStatus         | string | Yes      | The new status to set on the application.                  |
-| Reason            | string | Yes      | The justification for the change. Mandatory for overrides. |
-| RecruiterIdentity | string | Yes      | The recruiter making the change.                           |
- 
+
+| Field | Type | Required | What it is |
+|---|---|---|---|
+| RecruiterIdentity | string | Yes | The recruiter submitting the rating, resolved via Microsoft Entra ID. |
+| Rating | integer (1–5) | Yes | The star rating. Must be between 1 and 5 inclusive. |
+| Note | string | No | Optional free-text note to accompany the rating. |
+
 ### Example JSON
- 
+
+```json
+{
+  "recruiterIdentity": "recruiter1@company.com",
+  "rating": 4,
+  "note": "Solid candidate, worth a second look."
+}
+```
+
+### Response Data
+
+| Field | Type | What it is |
+|---|---|---|
+| RecruiterRating | integer | The rating that was saved. |
+| RecruiterRatingNote | string or null | The note that was saved, if provided. |
+| RatedByRecruiterId | string | The recruiter who submitted the rating. |
+| RatedAt | string | When the rating was submitted. |
+
+### Example JSON
+
+```json
+{
+  "recruiterRating": 4,
+  "recruiterRatingNote": "Solid candidate, worth a second look.",
+  "ratedByRecruiterId": "recruiter1@company.com",
+  "ratedAt": "2025-01-15T11:20:00Z"
+}
+```
+
+> **Open question for backend:** confirm whether the previous rating value should be preserved in `AuditLogs` before being overwritten on re-rate, to maintain a full history of rating changes.
+
+### Possible Status Codes
+
+- 200 OK (re-rating an existing rating)
+- 201 Created (first rating submitted)
+- 400 Bad Request (rating outside 1–5 range)
+- 404 Not Found
+
+---
+
+## 2.7 Status Override
+
+### POST `/api/applications/{applicationId}/status`
+
+**Purpose**
+
+Updates the application's status for any transition not covered by Claim or Shortlist (e.g. moving to `MANUAL_REVIEW` or `INVALID`). Logged as `RecruiterActions.ActionType = STATUS_OVERRIDE`, capturing the previous and new status. (Status itself lives on `ApplicationRecords` and is reflected in the Application Summary at `GET /api/applications/{applicationId}`.)
+
+### Data Received
+
+| Field | Type | Required | What it is |
+|---|---|---|---|
+| NewStatus | string | Yes | The new status to set on the application. |
+| Reason | string | Yes | The justification for the change. Mandatory for overrides. |
+| RecruiterIdentity | string | Yes | The recruiter making the change. |
+
+### Example JSON
+
 ```json
 {
   "newStatus": "MANUAL_REVIEW",
@@ -438,17 +514,17 @@ Updates the application's status for any transition not covered by Claim or Shor
   "recruiterIdentity": "recruiter1@company.com"
 }
 ```
- 
+
 ### Response Data
- 
-| Field          | Type   | What it is                                   |
-| -------------- | ------ | --------------------------------------------- |
-| PreviousStatus | string | The application status before the update.    |
-| UpdatedStatus  | string | The new application status after the update. |
-| UpdatedAt      | string | The time the status was changed.             |
- 
+
+| Field | Type | What it is |
+|---|---|---|
+| PreviousStatus | string | The application status before the update. |
+| UpdatedStatus | string | The new application status after the update. |
+| UpdatedAt | string | The time the status was changed. |
+
 ### Example JSON
- 
+
 ```json
 {
   "previousStatus": "PROCESSING",
@@ -456,49 +532,56 @@ Updates the application's status for any transition not covered by Claim or Shor
   "updatedAt": "2025-01-15T11:05:00Z"
 }
 ```
- 
+
+### Possible Status Codes
+
+- 200 OK
+- 400 Bad Request
+- 404 Not Found
+
 ---
- 
+
 # 3. Dashboard API
- 
+
 These remain aggregate, cross-application views — they don't belong under a single `{applicationId}`, since they summarise across many records.
- 
+
 ### GET `/api/dashboard/applications`
- 
+
 **Purpose**
- 
+
 Returns a denormalised card-level view of applications for the dashboard list, combining the fields a recruiter needs to see at a glance (so the frontend isn't forced to call every child endpoint per card in a list view).
- 
+
 ### Optional Filters
- 
-| Filter              | What it is                                                       |
-| ------------------- | ----------------------------------------------------------------- |
-| Status              | Show only applications with a specific status.                   |
-| Tier                | Show only applications with a specific tier.                     |
-| Hard Gate Passed    | Show only applications that passed or failed the basic screening. |
-| Claimed / Unclaimed | Show only applications that have or have not been claimed.        |
-| Shortlisted         | Show only applications that have or have not been shortlisted.    |
-| Date Range          | Show applications created within a specific time period.          |
- 
+
+| Filter | What it is |
+|---|---|
+| Status | Show only applications with a specific status. |
+| Tier | Show only applications with a specific tier. |
+| Hard Gate Passed | Show only applications that passed or failed the basic screening. |
+| Claimed / Unclaimed | Show only applications that have or have not been claimed. |
+| Shortlisted | Show only applications that have or have not been shortlisted. |
+| Date Range | Show applications created within a specific time period. |
+
 ### Data Returned
- 
-| Field                    | Type    | What it is                                            |
-| ------------------------ | ------- | ------------------------------------------------------ |
-| ApplicationId            | string  | The unique ID of the application.                      |
-| CandidateName            | string  | The candidate's full name.                             |
-| CurrentStatus            | string  | The current application status.                        |
-| Tier                     | string  | Derived display tier.                                  |
-| HardGatePassed           | boolean | Whether the application passed the basic screening.    |
-| HiringAgentTotalScore    | number  | The overall score computed by the Hiring Agent.        |
-| CvSummary                | string  | Short card-display summary.                            |
-| Flags                    | array   | Human-readable flag strings for display as pills.      |
-| CandidateGitHubUrl       | string  | The candidate's GitHub profile link, if found.         |
-| ClaimedByRecruiterId     | string  | The recruiter who claimed the application, if any.     |
-| ShortlistedByRecruiterId | string  | The recruiter who shortlisted the application, if any. |
-| CreatedAt                | string  | When the application was created.                      |
- 
+
+| Field | Type | What it is |
+|---|---|---|
+| ApplicationId | string | The unique ID of the application. |
+| CandidateName | string | The candidate's full name. |
+| CurrentStatus | string | The current application status. |
+| Tier | string | Derived display tier. |
+| HardGatePassed | boolean | Whether the application passed the basic screening. |
+| HiringAgentTotalScore | number | The overall score computed by the Hiring Agent. |
+| CvSummary | string | Short card-display summary. |
+| Flags | array | Human-readable flag strings for display as pills. |
+| CandidateGitHubUrl | string | The candidate's GitHub profile link, if found. |
+| ClaimedByRecruiterId | string | The recruiter who claimed the application, if any. |
+| ShortlistedByRecruiterId | string | The recruiter who shortlisted the application, if any. |
+| RecruiterRating | integer (1–5) or null | The recruiter's star rating for this application, if one has been given. |
+| CreatedAt | string | When the application was created. |
+
 ### Example JSON
- 
+
 ```json
 {
   "applications": [
@@ -514,35 +597,36 @@ Returns a denormalised card-level view of applications for the dashboard list, c
       "candidateGitHubUrl": "https://github.com/thabo-mokoena",
       "claimedByRecruiterId": "recruiter1@company.com",
       "shortlistedByRecruiterId": null,
+      "recruiterRating": 4,
       "createdAt": "2025-01-15T10:30:00Z"
     }
   ]
 }
 ```
- 
+
 ---
- 
+
 ### GET `/api/dashboard/metrics`
- 
+
 **Purpose**
- 
+
 Returns summary metrics for dashboard visualisations.
- 
+
 ### Data Returned
- 
-| Field                    | Type   | What it is                                       |
-| ------------------------ | ------ | ------------------------------------------------- |
-| TotalApplications        | number | The total number of applications received.        |
-| PendingApplications      | number | Applications waiting to be processed.             |
-| ProcessingApplications   | number | Applications currently being processed.           |
-| ValidApplications        | number | Applications that passed screening.               |
-| InvalidApplications      | number | Applications that failed screening.               |
-| ManualReviewApplications | number | Applications needing human review.                |
-| ShortlistedApplications  | number | Applications that have been shortlisted.          |
-| ErrorApplications        | number | Applications that failed because of an error.     |
- 
+
+| Field | Type | What it is |
+|---|---|---|
+| TotalApplications | number | The total number of applications received. |
+| PendingApplications | number | Applications waiting to be processed. |
+| ProcessingApplications | number | Applications currently being processed. |
+| ValidApplications | number | Applications that passed screening. |
+| InvalidApplications | number | Applications that failed screening. |
+| ManualReviewApplications | number | Applications needing human review. |
+| ShortlistedApplications | number | Applications that have been shortlisted. |
+| ErrorApplications | number | Applications that failed because of an error. |
+
 ### Example JSON
- 
+
 ```json
 {
   "totalApplications": 120,
@@ -555,24 +639,25 @@ Returns summary metrics for dashboard visualisations.
   "errorApplications": 3
 }
 ```
- 
+
 ---
- 
+
 # General Response Codes
- 
-| Code | Meaning                                      |
-| ---- | --------------------------------------------- |
-| 200  | Request completed successfully.               |
-| 202  | Request accepted for asynchronous processing. |
-| 400  | Invalid request.                              |
-| 404  | Resource not found.                           |
-| 409  | Duplicate application detected.               |
-| 500  | Internal server error.                        |
- 
+
+| Code | Meaning |
+|---|---|
+| 200 | Request completed successfully. |
+| 201 | Resource created successfully. |
+| 202 | Request accepted for asynchronous processing. |
+| 400 | Invalid request. |
+| 404 | Resource not found. |
+| 409 | Duplicate application detected. |
+| 500 | Internal server error. |
+
 ---
- 
+
 # Version
- 
+
 **API Version:** v4
- 
+
 This version normalises the single-application resource into focused child resources (`applicant`, `screening`, `evaluation`, `documents`, `ownership`, `status`, `actions/forward`, `audit`), each mapping cleanly to a table or a tight join in `GradRecruitmentDb`, replacing the single flat status object from v3. Dashboard endpoints remain intentionally denormalised aggregate views, since list screens need many fields per row without N child-resource calls. Settings/email-template/threshold endpoints remain proposed shapes only, pending confirmation of ownership. Future versions may introduce additional endpoints and response fields while maintaining backward compatibility where possible.
