@@ -198,54 +198,66 @@ Returns the detailed Hiring Agent evaluation breakdown for an application, inclu
  
 ```json
 {
-  "institution": {
-    "name": "University of South Africa",
-    "degreeName": "BSc Information Technology"
-  },
-  "scores": {
-    "open_source": {
-      "score": 10,
-      "max": 35,
-      "evidence": "The GitHub data shows only personal repositories (7 total) with no evidence of contributions to other people's projects or community involvement. This limits the score significantly."
-    },
-    "self_projects": {
-      "score": 24,
-      "max": 30,
-      "evidence": "Three distinct and highly complex self-initiated projects:\n\n1. ElevatorSim (SOLID principles, TDD, Clean Architecture)\n2. Reactive Music Discovery Feature Set (Angular Signals, API integration, peer review workflow simulation)\n3. Parallel Algorithm Replication & Forensic Sentiment Analysis (advanced algorithms, system forensics, data mining)\n\nThe complexity and real-world architectural focus are exceptional."
+  "id": "0a7aac63-9862-435f-aa5d-d82d53c096dd",
+  "applicationRecordId": "50963d63-aaf3-4c14-9e68-5f93a5831c61",
+  "institutionJson": null,
+  "categoryScoresJson": {
+    "education": {
+      "max": 20,
+      "score": 14,
+      "track": "formal_it",
+      "evidence": "BSc Computer Science with strong transcript evidence.",
+      "academic_requirement_met": "met",
+      "experience_requirement_met": "not_applicable"
     },
     "production": {
-      "score": 18,
-      "max": 25,
-      "evidence": "Software Developer Intern at DVT. Experience in an agile team delivering enterprise software using .NET Core. Key achievements include participating in technical code reviews, gaining exposure to CI/CD pipelines, and working with scaled delivery practices."
+      "max": 10,
+      "score": 5,
+      "evidence": "Some internship exposure to production systems."
+    },
+    "open_source": {
+      "max": 10,
+      "score": 6,
+      "evidence": "Has several public GitHub repositories with regular commits."
+    },
+    "self_projects": {
+      "max": 10,
+      "score": 8,
+      "evidence": "Built a deployed task management app and portfolio site."
     },
     "technical_skills": {
-      "score": 9,
       "max": 10,
-      "evidence": "Demonstrated breadth across multiple modern stacks:\n\n- Backend: .NET Core, C#, Web API\n- Frontend: Angular 21, React, TypeScript\n- Testing: xUnit, Moq, TDD\n- Algorithms & Forensics: Python, Autopsy\n\nStrong emphasis on SOLID principles and software architecture."
+      "score": 9,
+      "evidence": "Good C#, SQL, REST API, and frontend fundamentals."
     }
   },
-  "bonus_points": {
-    "total": 3,
-    "breakdown": {
-      "linkedin_profile": 1,
-      "technical_communication": 2
-    }
+  "evidenceJson": {
+    "education": "BSc Computer Science with strong transcript evidence.",
+    "openSource": "Has several public GitHub repositories with regular commits.",
+    "production": "Some internship exposure to production systems.",
+    "selfProjects": "Built a deployed task management app and portfolio site.",
+    "technicalSkills": "Good C#, SQL, REST API, and frontend fundamentals."
   },
-  "deductions": {
-    "total": 0,
-    "reasons": [] //flags
+  "bonusPointsJson": {
+    "total": 2,
+    "breakdown": "Clear GitHub profile and good technical communication."
   },
-  "key_strengths": [
-    "Deep understanding of software architecture principles (SOLID, Clean Architecture)",
-    "Proven ability to build complex full-stack applications demonstrating high technical proficiency",
-    "Experience in enterprise development environments and agile methodologies",
-    "Strong commitment to quality assurance through Test-Driven Development (TDD) and code reviews"
+  "deductionsJson": {
+    "promptInjectionDetected": false,
+    "promptInjectionEvidence": ""
+  },
+  "keyStrengthsJson": [
+    "Strong formal CS foundation",
+    "Good project evidence",
+    "Clear technical breadth"
   ],
-  "areas_for_improvement": [
-    "Contribute to established open-source projects to demonstrate community involvement.",
-    "Provide live demos or deployed versions of self-projects where possible.",
-    "Expand professional experience beyond internships to demonstrate sustained industry impact."
-  ]
+  "areasForImprovementJson": [
+    "Limited production experience"
+  ],
+  "gitHubProfileDataJson": null,
+  "projectClassificationsJson": null,
+  "processedAt": "2026-07-10T07:04:53.83869+00:00",
+  "applicationRecord": null
 }
 ```
  
