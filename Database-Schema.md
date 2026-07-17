@@ -1,5 +1,3 @@
-# Database Schema — Wiki
- 
 **Status:** Updated for MVP Sprint (end-to-end pipeline working)
 **Supersedes:** v1 draft (Azure SQL Server design)
 **Source of truth:** `init.sql` + `AppDbContext.OnModelCreating`
