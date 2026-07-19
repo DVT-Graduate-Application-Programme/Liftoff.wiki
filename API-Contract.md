@@ -477,11 +477,10 @@ Content type: `application/json`, schema `ShortlistOwnershipRequest`:
 | `recruiterIdentity` | string | No |
 | `reason` | string | Yes |
  
-Response: **📋 TODO**.
  
 ---
  
-### POST `/api/applications/{id}/ownership/accept` *(new — not in v4)*
+### POST `/api/applications/{id}/ownership/accept` 
  
 **Purpose (inferred, needs confirmation):** No inline comment in source. Based on the naming and the `ARCHITECTURE.md` lifecycle language ("Recruiter accepts → VALID"), this is likely the decision endpoint for resolving a `MANUAL_REVIEW` candidate toward `VALID` — but that's an inference from naming, not a confirmed behavior. Please confirm what `AcceptAsync` actually does to `Status` before this goes in as fact.
  
@@ -492,9 +491,6 @@ Response: **📋 TODO**.
 | `recruiterIdentity` | string | No |
 | `reason` | string | Yes |
  
-### Response
- 
-**📋 TODO — paste from Scalar.**
  
 ### Possible Status Codes
  
@@ -503,13 +499,10 @@ Response: **📋 TODO**.
 * 404 Not Found
 ---
  
-### POST `/api/applications/{id}/ownership/reject` *(new — not in v4)*
+### POST `/api/applications/{id}/ownership/reject` 
  
 Same shape as `accept` — `RejectApplicationRequest`: `recruiterIdentity` (string, required), `reason` (string, nullable). Likely counterpart moving toward `INVALID` — same confirmation caveat applies.
  
-### Response
- 
-**📋 TODO — paste from Scalar.**
  
 ---
  
@@ -525,13 +518,11 @@ Same shape as `accept` — `RejectApplicationRequest`: `recruiterIdentity` (stri
 | `rating` | integer or numeric string (int16) | No | Schema type is `["integer", "string"]` with a numeric pattern — the endpoint appears to accept the rating as either a JSON number or a numeric string. Worth confirming this is intentional (e.g. lenient form-post binding) rather than an accidental type union. |
 | `notes` | string | Yes | *(was documented as `note` in v4 — fixed here)* |
  
-### Response
- 
-**📋 TODO — paste from Scalar.**
+
  
 ---
  
-### POST `/api/applications/{id}/ownership/notes` *(new — not in v4)*
+### POST `/api/applications/{id}/ownership/notes`
  
 **Purpose**
  
@@ -544,9 +535,7 @@ Adds a freeform note to an application, independent of rating.
 | `recruiterIdentity` | string | No |
 | `notes` | string | No (400 if blank) |
  
-### Response
- 
-**📋 TODO — paste from Scalar.**
+
  
 **⚠️ Schema gap:** the `RecruiterActions.ActionType` enum documented on the DB wiki page is `CLAIM \| SHORTLIST \| RATING \| STATUS_OVERRIDE \| FORWARD`. There's no `NOTE` (or `ACCEPT`/`REJECT`) value in that list. Either this endpoint writes to a column/table not yet reflected on the DB wiki page, or the `ActionType` enum needs a migration to include these. Worth resolving before both pages claim to be current at the same time.
  
@@ -561,7 +550,7 @@ Flagging rather than assuming — confirm before deciding whether to keep, cut, 
  
 ---
  
-## 2.9 Logs *(replaces v4's planned `/audit`)*
+## 2.9 Logs
  
 ### GET `/api/applications/{id}/logs`
  
@@ -716,7 +705,7 @@ Worth checking directly — the DB page currently reads as if `HiringAgentEvalua
  
 ### Response
  
-`202 Accepted`, `Location: /internal/evaluation`. **📋 TODO — paste body from Scalar.**
+`202 Accepted`, `Location: /internal/evaluation`.
  
 .
 ### Possible Status Codes
