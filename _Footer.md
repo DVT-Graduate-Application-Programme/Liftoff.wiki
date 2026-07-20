@@ -136,11 +136,6 @@ Notes:
 - The project supports both `.dark` class and `data-theme="dark"` attribute; the helper above sets both for compatibility.
 - For SSR, set the appropriate root class/attribute server-side or inline critical CSS variables to avoid flicker.
 
-## Accessibility checklist
-- Ensure text color / background color combos meet WCAG AA (4.5:1 for normal text).
-- Verify focus states and ring contrast in both light and dark modes.
-- Provide a high-contrast theme if needed.
-
 ## Troubleshooting
 - If tokens don't appear to change:
   - Ensure the root element has the `.dark` class or `data-theme="dark"` attribute when expecting dark mode.
@@ -153,7 +148,3 @@ Notes:
 - [ ] Component references validated (no hard-coded colors)
 - [ ] Accessibility contrast checks passed
 - [ ] SSR/hydration behavior validated
-
-## Next steps
-- Replace token placeholders in this document with references to the actual token files (if you maintain separate JSON token files).
-- Add framework-specific code samples (React/Next.js) for SSR integration if desired.
