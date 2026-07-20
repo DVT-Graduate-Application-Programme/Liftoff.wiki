@@ -630,6 +630,113 @@ None — `id` is the only input, via the route.
 **⚠️ Reliability note:** the source has inline comments from the author flagging uncertainty about whether the `NotifyHiringAgent` call in this handler currently compiles/works cleanly (visibility concerns after a rebase, left as-is pending a fix). Worth a manual smoke test before this endpoint is presented as stable in the wiki.
  
 ---
+
+## 2.11 Recruiters
+
+### GET `/api/applications/recruiter`
+
+Returns all recruiters currently registered in the system.
+
+### Response
+
+```json
+[
+  {
+    "id": "2d91ef2e-8d5f-49af-8d1b-3b0f6c8dcb9f",
+    "identityId": "john.smith@dvtsoftware.com",
+    "firstName": "John",
+    "lastName": "Smith",
+    "fullName": "John Smith",
+    "email": "john.smith@dvtsoftware.com",
+    "isActive": true,
+    "createdAt": "2026-07-18T10:30:15Z",
+    "updatedAt": "2026-07-18T10:30:15Z"
+  },
+  {
+    "id": "8fcd9d54-74ef-4c7d-bc3d-2b7c51d3fd0e",
+    "identityId": "jane.doe@dvtsoftware.com",
+    "firstName": "Jane",
+    "lastName": "Doe",
+    "fullName": "Jane Doe",
+    "email": "jane.doe@dvtsoftware.com",
+    "isActive": true,
+    "createdAt": "2026-07-18T11:15:42Z",
+    "updatedAt": "2026-07-18T11:15:42Z"
+  }
+]
+```
+
+### Possible Status Codes
+
+- `200 OK` – Recruiters returned successfully.
+- `404 Not Found` – No recruiters exist.
+
+---
+
+### POST `/api/applications/recruiter`
+
+Creates a new recruiter.
+
+### Data Received
+
+| Field | Type | Nullable | Description |
+|------|------|----------|-------------|
+| `firstName` | string | No | Recruiter's first name. |
+| `lastName` | string | No | Recruiter's last name. |
+| `email` | string | No | Recruiter's email address. |
+
+### Request
+
+```json
+{
+  "firstName": "John",
+  "lastName": "Smith",
+  "email": "john.smith@dvtsoftware.com"
+}
+```
+
+### Response
+
+```json
+{
+  "firstName": "John",
+  "lastName": "Smith",
+  "email": "john.smith@dvtsoftware.com"
+}
+```
+
+### Possible Status Codes
+
+- `201 Created` – Recruiter created successfully.
+- `400 Bad Request` – One or more required fields were missing or empty.
+
+### Validation
+
+The following fields are required:
+
+- `firstName`
+- `lastName`
+- `email`
+
+If any required field is omitted or empty, the API returns:
+
+```text
+Recruiter First Name, Last Name, and Email are required.
+```
+
+### Notes
+
+- `identityId` is assigned by the identity provider (for example, Microsoft Entra ID / Azure AD) and uniquely identifies the recruiter.
+- `fullName` is a computed property generated from `firstName` and `lastName`.
+- Only recruiters where `isActive` is `true` participate in the round-robin assignment process.
+- `createdAt` and `updatedAt` are managed by the system.
+- The `Location` header in the `201 Created` response is set to:
+
+```
+/api/applications/recruiter/{email}
+```
+
+---
  
 # 3. Dashboard API
  
