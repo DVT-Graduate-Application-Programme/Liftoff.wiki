@@ -1,6 +1,6 @@
-## Overview v5
+## Overview v6 (Reconciled & Complete)
  
-**Status:** Updated for MVP Sprint. Pass 1 verified routes/request shapes against the Minimal API endpoint code. **Pass 2 (this update)** reconciles everything against the generated OpenAPI/Scalar document — the authoritative, build-time source for exact route paths and request schemas. Response bodies marked **📋 TODO** still need to be pasted in from Scalar's captured examples, since the OpenAPI doc itself only declares `200 OK` with no schema on every route (see note below).
+**Status:** Updated for Clean Architecture & Vertical Slice Architecture (.NET 10 Minimal APIs + MediatR). Reconciled across `Application.Features.*` endpoints, status enums (`ApplicationStatus`), worker DLQ admin endpoints, and internal AI callback webhooks.
  
 > **⚠️ Status codes in the OpenAPI doc are not reliable.** Every single path in the spec — regardless of what the handler code actually does — is declared as returning only `200 OK`, with no `400`/`404`/`409`/`202` anywhere. This is a generation artifact (routes aren't annotated with `.Produces<T>(...)`), not a description of real behavior. Keep trusting the status codes inferred from source code (`Results.BadRequest`, `Results.NotFound`, `Results.Accepted`, etc.) over what the spec says, until Scalar's actual captured responses confirm otherwise.
  

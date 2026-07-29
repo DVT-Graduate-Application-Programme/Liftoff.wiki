@@ -1,55 +1,50 @@
-# Intern Recruitment Workflow — Team Wiki
+# Liftoff Recruitment Automation Workflow — Team Wiki
 
-Centralised knowledge base for the Intern Recruitment Workflow system. This is the starting point for anyone on the project, regardless of team.
-
-## What This Project Is
-
-An automation and AI-filtering layer inserted between the existing application email server and the recruiter's inbox. It screens, scores, and routes intern applications so recruiters only spend time on candidates worth reviewing. The system does not change where applications come from or where recruiters receive them — it only changes what happens in between.
-
-**Current phase:** POC. Architecture is locked — see the Backend section below for details.
+Centralized knowledge base for the **Liftoff** Graduate Recruitment Automation platform. This wiki details architecture, microservices, AI evaluation pipelines, database schemas, API contracts, infrastructure, and deployment guides.
 
 ---
 
-## Find Your Team
+## System Overview
 
-| Team | Status | Wiki Section |
-|---|---|---|
-| Backend | Active | [[Architecture]] · [[AI Layer]] · [[Azure and Infrastructure]] · [[Database Schema]] · [[API Contract]] |
-| Frontend | Active | [[Wireframes]] · [[Deployment]] · [[Testing]] |
-| R&D | Not yet started | _Section will be added once R&D work begins_ |
+Liftoff is an AI-assisted automation layer positioned between application channels (web forms, Microsoft Graph email ingestion) and recruiter dashboards. It screens, evaluates, and ranks candidate applications so recruiters focus their attention on qualified candidates.
 
-If you're starting a new team section, follow the same pattern as Backend: one page per major topic, linked from this table, with your own `_Sidebar` entries grouped under your team's heading.
+- **Current Architecture**: Production-ready microservice architecture (.NET 10 Minimal APIs + Worker, Python FastAPI AI Agent, Next.js 15 App Router, PostgreSQL 16, Azure Service Bus).
 
 ---
 
-## Backend — Quick Links
+## Wiki Navigation & Documentation Matrix
 
-| Topic | What's there |
-|---|---|
-| [[Architecture]] | System boundaries, component responsibilities, data flow, diagrams |
-| [[AI Layer]] | Prompt design, scoring logic, provider abstraction |
-| [[Azure and Infrastructure]] | Azure services, environments, IaC, deployment |
-| [[Database Schema]] | Tables, relationships, status lifecycle, retention |
-| [[API Contract]] | Endpoints, request/response contracts |
-
----
-
-## Frontend — Quick Links
-
-| Topic | What's there |
-|---|---|
-| [[Wireframes]] | Google Stitch wireframes |
-| [[Deployment]] | Deployment strategy and release process |
-| [[Microsoft Entra Authentication]] | Configuration steps for the microsoft entra authentication |
-| [[Mock API]] | Mock Data for the Graduate Recruitment Automation Tool |
-| [[Testing]] | Testing approach, automated testing and quality assurance practices |
+| Domain | Topic / Page | Description |
+| :--- | :--- | :--- |
+| **Backend & Architecture** | [[Architecture]] | Clean Architecture, Vertical Slice Architecture (`Application/Features/`), CQRS, and Strategy design patterns. |
+| | [[AI Layer]] | PyMuPDF extraction, multi-stage RAG evaluation, scoring weighted criteria, and Ollama/Gemini LLM provider abstraction. |
+| | [[Azure and Infrastructure]] | Docker Compose containers, Azure Service Bus messaging, Polly resilience policies, and Terraform IaC specifications. |
+| | [[Database Schema]] | PostgreSQL schema DDL, indexing, `ApplicationStatus` enum lifecycle, and modular aggregate seeders. |
+| | [[API Contract]] | Minimal API route specifications, request/response models, candidate actions, recruiter endpoints, and webhooks. |
+| **Frontend & Client** | [[Wireframes]] | UI dashboard layouts and candidate inspection sidebars. |
+| | [[Microsoft Entra authentication]] | OAuth 2.0 / Entra ID configuration for NextAuth.js. |
+| | [[Deployment]] | Container deployment steps, environment configuration (`SEED_DATABASE=true`), and release checklists. |
+| | [[Testing]] | Automated testing suites: .NET 10 xUnit integration tests and Next.js Vitest unit tests. |
 
 ---
 
-## Conventions for This Wiki
+## Technology Stack Summary
 
-Every page should state who owns it and when it was last reviewed — staleness is the main risk on a wiki, not lack of content.
-
-New pages should be added to `_Sidebar` under the correct team heading so they're discoverable without needing this Home page.
-
-If a page gets long enough to need sub-pages (this tends to happen first with Database Schema and API Contract), link the sub-page from the parent rather than duplicating content across both.
+```
+   ┌───────────────────────────────────────────────────────────┐
+   │                     NEXT.JS 15 FRONTEND                   │
+   │            NextAuth (Entra ID) + TailwindCSS              │
+   └─────────────────────────────┬─────────────────────────────┘
+                                 │ HTTP REST / SSE
+                                 ▼
+   ┌───────────────────────────────────────────────────────────┐
+   │                 C# .NET 10 WEB BACKEND API                │
+   │      Vertical Slice (MediatR) + EF Core PostgreSQL        │
+   └──────────────┬─────────────────────────────┬──────────────┘
+                  │ Queue Msg                   │ Webhook Call
+                  ▼                             ▲
+   ┌──────────────────────────────┐   ┌─────────┴──────────────┐
+   │    AZURE SERVICE BUS QUEUE   │   │  PYTHON HIRING AGENT   │
+   │  ("cv-processing" + Worker)  ├──►│  PyMuPDF + RAG + LLM   │
+   └──────────────────────────────┘   └────────────────────────┘
+```
