@@ -517,10 +517,46 @@ Same shape as `accept` — `RejectApplicationRequest`: `recruiterIdentity` (stri
 | `recruiterIdentity` | string | No | |
 | `rating` | integer or numeric string (int16) | No | Schema type is `["integer", "string"]` with a numeric pattern — the endpoint appears to accept the rating as either a JSON number or a numeric string. Worth confirming this is intentional (e.g. lenient form-post binding) rather than an accidental type union. |
 | `notes` | string | Yes | *(was documented as `note` in v4 — fixed here)* |
+
+---
+
+##  Rate Technical Application
+
+**Endpoint:** `POST /{id}/technical-rating`
+
+**Alternative endpoint:** `POST /{id}/ownership/technical-rate`
+
+Allows a recruiter to submit a dedicated technical rating for an application. The rating is stored separately from the general recruiter rating and is constrained to a 1-5 value.
+
+**Request Body:**
+
+```json
+{
+  "recruiterIdentity": "recruiter-123",
+  "rating": 4
+}
+```
+
+**Response:**
+
+```json
+{
+  "applicationId": "a1000000-0000-0000-0000-000000000001",
+  "technicalRating": 4,
+  "recruiterRating": null,
+  "recruiterRatingNote": null,
+  "ratedByRecruiterId": "recruiter-123",
+  "ratedAt": "2026-07-10T10:00:00Z"
+}
+```
+
+> Note: `recruiterIdentity` can be supplied in the request body or resolved from the authenticated user or `X-Recruiter-Identity` header.
+
+---
  
 
  
----
+
  
 ### POST `/api/applications/{id}/ownership/notes`
  
